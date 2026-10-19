@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RagOS · Govind Sreekar Garimella</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← Back</a>
+  <h1>RagOS: Multilingual Chatbot System</h1>
+  <p class="muted">April 2026 · RAG · BM25 · GCP</p>
+
+  <p>RagOS is a retrieval-augmented generation system whose architecture borrows from the Linux boot process (initramfs). Ingestion, retrieval, compaction, and session recall all run through one layered, deterministic pipeline.</p>
+
+  <h2>Highlights</h2>
+  <ul>
+    <li>Retrieval stays under 100ms because the BM25 manifest lives in RAM and chunk content is loaded from disk only when needed.</li>
+    <li>Knowledge-base lookup, conversation compaction, and persistent session recall all go through the same retrieval pipeline.</li>
+    <li>Claude acts as a judge that decides which context to keep across sessions, stored in structured SQLite summary tables.</li>
+  </ul>
+
+  <a class="cta" href="https://github.com/sreekargovind27/RagOS">View on GitHub →</a>
+</main>
+</body>
+</html>

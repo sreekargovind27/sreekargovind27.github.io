@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IoT Intrusion Detection · Govind Sreekar Garimella</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← Back</a>
+  <h1>Multi-Level IoT Network Intrusion Detection System</h1>
+  <p class="muted">October 2025 · Apache Spark · Databricks · MCP</p>
+
+  <p>An end-to-end threat detection system for IoT networks, built on the IoT-23 dataset. It covers distributed data curation, multi-stage modeling, and an analyst-facing tool layer.</p>
+
+  <h2>Highlights</h2>
+  <ul>
+    <li>Built a distributed Databricks Spark pipeline that reduced 350M+ raw flows (40GB) to a clean 75M-row dataset, raising usability from 45% to 95% on a 40-core cluster.</li>
+    <li>Fixed severe data skew (single IPs with 4.5M+ flows) with salting-based repartitioning and vectorized Spark SQL. This ran 3.5x faster and used 3x less memory than a Dask baseline that kept failing.</li>
+    <li>Trained a three-level funnel (LightGBM, XGBoost, Graph Attention Network, WGAN-GP) that reached 0.999 ROC-AUC on threat detection and 95.3% on attack-type classification.</li>
+    <li>Exposed the analytics through an 11-tool MCP server with a Sentence-BERT + ChromaDB RAG layer over 389 CVEs. It surfaces about 3.8 relevant CVEs per threat and cuts triage by about 90 minutes per incident.</li>
+  </ul>
+
+  <a class="cta" href="https://github.com/sreekargovind27/malaware_analysis">View on GitHub →</a>
+</main>
+</body>
+</html>
