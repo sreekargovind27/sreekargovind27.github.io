@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import ResumeButton from "../components/ResumeButton.astro";
+
+const sections = [
+  { label: "Projects", href: "/projects" },
+  { label: "Publications", href: "/publications" },
+  { label: "Current Work", href: "/current-work" },
+];
+
+const contacts = [
+  { label: "Email", href: "mailto:govindsreekar27@gmail.com" },
+  { label: "GitHub", href: "https://github.com/sreekargovind27" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/sreekar-garimella-3526a6234/" },
+];
+---
+<Base>
+  <div class="flex min-h-svh flex-col items-center justify-center gap-14 px-4 py-16 text-center">
+    <header class="max-w-xl">
+      <p class="text-sm uppercase tracking-[0.2em] text-muted">Welcome</p>
+      <h1 class="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">I'm Govind Sreekar Garimella</h1>
+      <p class="mt-4 leading-relaxed text-muted">
+        An AI graduate from the University at Buffalo. I like understanding how complex systems work underneath,
+        and I build ways to make machine learning models run faster and cheaper, from GPU servers to edge devices.
+      </p>
+    </header>
+
+    <nav aria-label="Sections" class="flex flex-col items-center gap-5">
+      {sections.map(({ label, href }) => (
+        <a
+          href={href}
+          class="group relative text-3xl font-medium tracking-tight transition hover:text-accent sm:text-4xl"
+        >
+          {label}
+          <span class="absolute -bottom-1 left-1/2 h-0.5 w-0 -translate-x-1/2 bg-accent transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex flex-col items-center gap-5">
+      <ResumeButton />
+      <div class="flex gap-6 text-sm">
+        {contacts.map(({ label, href }) => (
+          <a href={href} class="text-muted transition hover:text-accent">{label}</a>
+        ))}
+      </div>
+    </div>
+  </div>
+</Base>

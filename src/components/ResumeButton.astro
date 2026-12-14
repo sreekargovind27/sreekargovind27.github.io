@@ -1,0 +1,16 @@
+---
+import { hasResume, resumePdf } from "../resume";
+
+// Opens the resume pop-up (see ResumeModal). Without JavaScript it just opens the PDF.
+const { class: className = "" } = Astro.props;
+---
+{hasResume && <a
+  href={resumePdf}
+  data-resume
+  class:list={[
+    "inline-flex items-center gap-2 rounded-full border border-line px-4 py-1.5 text-sm text-muted transition hover:border-accent hover:text-accent",
+    className,
+  ]}
+>
+  View Resume
+</a>}

@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from "astro:content";
+import Entry from "./Entry.astro";
+
+interface Props {
+  collection: "projects" | "publications";
+}
+
+const items = (await getCollection(Astro.props.collection)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const month = (d: Date) => d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+---
+{items.map(async (item) => {
+  const { Content } = await render(item);
+  return (
+    <Entry title={item.data.title} url={item.data.url} date={month(item.data.date)} tags={item.data.tags}>
+      <Content />
+    </Entry>
+  );
+})}

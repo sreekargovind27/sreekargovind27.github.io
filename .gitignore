@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Resume stays on this computer only
+resume.tex
+public/SreekarResumeUpdated.pdf
+SreekarResumeUpdated.pdf

@@ -1,0 +1,39 @@
+---
+import { resumePdf as pdf } from "../resume";
+---
+<dialog
+  id="resume-modal"
+  aria-label="Resume"
+  class="m-auto h-[94vh] w-[94vw] max-h-none max-w-none overflow-hidden rounded-xl border border-line bg-bg p-0 text-fg shadow-2xl open:flex open:flex-col"
+>
+  <div class="flex items-center gap-5 border-b border-line px-4 py-2.5 text-sm">
+    <span class="mr-auto font-semibold">Resume</span>
+    <a class="text-accent hover:underline" href={pdf} target="_blank" rel="noopener">Open in new tab</a>
+    <a class="text-accent hover:underline" href={pdf} download>Download</a>
+    <button data-close aria-label="Close" class="text-2xl leading-none text-muted hover:text-fg">&times;</button>
+  </div>
+  <iframe title="Resume PDF" data-src={pdf} class="w-full flex-1 bg-white"></iframe>
+</dialog>
+
+<script>
+  const modal = document.getElementById("resume-modal") as HTMLDialogElement;
+  const frame = modal.querySelector("iframe")!;
+
+  function open(e: Event) {
+    e.preventDefault();
+    // Most phones can't show a PDF inside a page, so open it in a new tab there.
+    if (navigator.pdfViewerEnabled === false) {
+      window.open(frame.dataset.src, "_blank", "noopener");
+      return;
+    }
+    if (!frame.src) frame.src = frame.dataset.src!;
+    modal.showModal();
+  }
+
+  document.querySelectorAll("[data-resume]").forEach((el) => el.addEventListener("click", open));
+  modal.querySelector("[data-close]")!.addEventListener("click", () => modal.close());
+  // Clicking the dimmed area outside the box closes it.
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.close();
+  });
+</script>

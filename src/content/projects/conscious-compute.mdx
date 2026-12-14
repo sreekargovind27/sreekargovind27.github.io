@@ -1,0 +1,10 @@
+---
+title: "Conscious Compute: Grid-Aware LLM Inference"
+url: https://github.com/sreekargovind27/ConsciousCompute
+date: 2026-11-08
+tags: [LLM serving, Quantization, FastAPI, Ollama, TimescaleDB]
+---
+
+An OpenAI-compatible inference proxy, built at UB Hacking 2026, that reads the power grid live in California, Texas and New York and scales itself down when the grid is under strain. For each request it picks the model size, precision and answer length, staying within an accuracy budget the operator sets.
+
+Running Qwen2.5 7B at 4-bit instead of 8-bit cut GPU energy per answer by 7% with no accuracy loss. The GPU endpoints ran on RunPod Serverless in two regions, with a staged boot that warms the smallest model first.
